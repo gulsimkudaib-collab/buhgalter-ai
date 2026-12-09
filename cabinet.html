@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — Бухгалтер ИИ</title>
+<meta name="description" content="Онлайн-курс «Бухгалтер ИИ»: искусственный интеллект в бухгалтерском учёте и налогах Республики Казахстан.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFDF8}
+a{color:#6E1423}a:hover{color:#4A0D17}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;min-height:44px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-size:15px;background:transparent;color:#2A1A1D}
+.lesson.active{background:#6E1423;color:#fff}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#F3E9CF;color:#6E1423}
+.lesson.active .dot{background:#fff}
+.dot.done,.lesson.active .dot.done{background:#C9A227;color:#3A0A12}
+</style>
+</head>
+<body>
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #2A1A1D; background: #FFFDF8; min-height: 100vh">
+<header style="background: #6E1423; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: #C9A227; color: #4A0D17; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 700">БИ</span>
+<span style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700">Бухгалтер ИИ</span>
+</a>
+<div style="display: flex; align-items: center; gap: 16px; font-size: 15px">
+<span style="color: #E9CF7A">Тариф «Стандарт»</span>
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #F8F1DE; color: #6E1423; display: flex; align-items: center; justify-content: center; font-weight: 600">АС</span>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E3D3A1; border-radius: 16px; padding: 20px">
+<div style="font-size: 14px; color: #5B4A4D; margin-bottom: 6px">Прогресс курса</div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px"><span style="font-family: 'Playfair Display', serif; font-size: 30px; color: #6E1423"><span id="pct">0</span>%</span><span style="font-size: 14px; color: #5B4A4D"><span id="doneText"></span></span></div>
+<div style="height: 8px; background: #F3E9CF; border-radius: 999px; overflow: hidden; margin-bottom: 20px"><div id="bar" style="height: 100%; width: 0%; background: #C9A227"></div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div id="lessons" style="display:contents"></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #5B4A4D">Модули 0–1 показаны для примера. Всего 14 модулей.</p>
+</aside>
+
+<main style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<div style="font-size: 14px; color: #8A6D12; margin-bottom: 6px"><span id="cMod"></span></div>
+<h1 style="font-family: 'Playfair Display', serif; font-size: 34px; margin: 0; color: #2A1A1D"><span id="cTitle"></span></h1>
+</div>
+<div style="background: #2A0A10; border-radius: 16px; aspect-ratio: 16 / 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #E9CF7A">
+<svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="#C9A227" stroke-width="2"/><path d="M29 23 L51 36 L29 49 Z" fill="#C9A227"/></svg>
+<span style="font-size: 15px">Видеоурок · <span id="cDur"></span></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E3D3A1; border-radius: 16px; padding: 24px">
+<h2 style="margin: 0 0 12px; font-size: 19px; color: #6E1423">Конспект урока</h2>
+<p style="margin: 0; line-height: 1.7; color: #5B4A4D"><span id="cSum"></span></p>
+</div>
+<div style="background: #F8F1DE; border: 1px solid #E3D3A1; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 19px; color: #6E1423">Практическое задание</h2>
+<p style="margin: 0; line-height: 1.7; color: #4A3A3D"><span id="cTask"></span></p>
+<label for="answer" style="font-size: 14px; color: #5B4A4D">Ваш ответ</label>
+<textarea id="answer" rows="3" style="font-family: inherit; font-size: 15px; padding: 10px; border: 1px solid #D9C38A; border-radius: 8px; background: #FFFFFF; resize: vertical"></textarea>
+<button id="submit" type="button" style="align-self: flex-start; background: #6E1423; color: #FFFFFF; border: 0; padding: 12px 22px; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px">Сдать задание</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+var L=[
+['Модуль 0','0.1 Как ИИ меняет профессию','13 мин','ИИ не заменит бухгалтера, но бухгалтер с ИИ заменит того, кто им не владеет. Ответственность и подпись всегда остаются за специалистом.','Выпишите 5 задач, которые отнимают у вас больше всего времени.'],
+['Модуль 0','0.2 Обзор ИИ-инструментов','15 мин','ChatGPT, Claude, Gemini и Copilot работают по одному принципу. Для бухгалтера важны работа с файлами и длинными текстами законов.','Задайте один профессиональный вопрос двум ИИ и сравните ответы.'],
+['Модуль 0','0.3 Регистрация и первый диалог','12 мин','С ИИ разговаривают как с помощником: уточняйте, просите переделать, оформить таблицей. ИИ помнит весь разговор в одном чате.','Проведите диалог из трёх уточнений и пришлите итоговый ответ.'],
+['Модуль 0','0.4 Как проходить курс','9 мин','Весь курс мы работаем с учебной компанией ТОО «Бухгалтер-Сервис». Сертификат выдаётся при выполнении 80% заданий.','Представьтесь в чате курса: кто вы и чего ждёте от обучения.'],
+['Модуль 1','1.1 Как работает ИИ','14 мин','ИИ — талантливый стажёр: быстрый, но может уверенно ошибаться и путать законы разных стран. Всегда указывайте: законодательство Республики Казахстан.','Задайте три вопроса по налогам без указания страны и с ним. Опишите разницу.'],
+['Модуль 1','1.2 Формула хорошего промпта','17 мин','Роль — Контекст — Задача — Формат. Сравните «командировка документы» и полный запрос по формуле: разница огромная.','Перепишите по формуле три своих рабочих запроса.'],
+['Модуль 1','1.3 Шаблоны запросов','15 мин','Десять готовых шаблонов: письмо контрагенту, разбор договора, проводки, объяснение нормы и другие.','Соберите библиотеку из 30 промптов.'],
+['Модуль 1','1.4 Ошибки ИИ и проверка ответов','15 мин','Ни одна цифра из ответа ИИ не попадает в отчётность без проверки по первоисточнику в Әділет.','Найдите в ответах ИИ две ошибки и опишите, как вы их обнаружили.']
+];
+var cur=2, done=[0,1], sent={};
+function $(id){return document.getElementById(id);}
+function render(){
+  var box=$('lessons'); box.innerHTML='';
+  L.forEach(function(x,i){
+    var active=cur===i, d=done.indexOf(i)>=0, b=document.createElement('button');
+    b.type='button'; b.className='lesson'+(active?' active':'');
+    var dot=document.createElement('span'); dot.className='dot'+(d?' done':''); dot.textContent=d?'✓':String(i+1);
+    var t=document.createElement('span'); t.style.flex='1'; t.textContent=x[1];
+    b.appendChild(dot); b.appendChild(t);
+    b.onclick=function(){cur=i;render();};
+    box.appendChild(b);
+  });
+  var c=L[cur]; $('cMod').textContent=c[0]; $('cTitle').textContent=c[1]; $('cDur').textContent=c[2]; $('cSum').textContent=c[3]; $('cTask').textContent=c[4];
+  var p=Math.round(done.length/57*100); $('pct').textContent=p; $('bar').style.width=p+'%'; $('doneText').textContent=done.length+' из 57 уроков';
+  $('submit').textContent=sent[cur]?'Отправлено на проверку ✓':'Сдать задание';
+}
+$('submit').onclick=function(){sent[cur]=true; if(done.indexOf(cur)<0) done.push(cur); render();};
+render();
+})();
+</script>
+</body>
+</html>
